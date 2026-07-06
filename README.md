@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-travelsaathi.vercel.app-2563EB?style=for-the-badge&logo=vercel&logoColor=white)](https://mytravelsaathi.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-travelsaathi.vanshtyagi.me-2563EB?style=for-the-badge&logo=vercel&logoColor=white)](https://travelsaathi.vanshtyagi.me/)
 [![Watch Video](https://img.shields.io/badge/Watch_Video-Demo_Tour-E4405F?style=for-the-badge&logo=google-drive&logoColor=white)](https://drive.google.com/file/d/17YNZPYkkkY7wxMgwtxNKTOAddkmbMG0j/view?usp=drive_link)
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
@@ -40,6 +40,12 @@ This project is built using pure **Vanilla JavaScript**, **Leaflet.js**, **Expre
 * **Conductor Dashboard**: Automatically reads authorization details to identify the active conductor and their assigned vehicle.
 * **Conductor GPS Control**: Features an explicit **Start Live Tracking** trigger, ensuring staff retain full visibility and control over when their location is broadcasted.
 * **Location Smoothing & Filtering**: Filters high-frequency noise and GPS jumps using custom rolling averages, sending clean geographic signals to the server.
+* **SMS-Based Offline Tracking**: Incorporates secure API endpoints to process offline GPS pings via SMS, guaranteeing uninterrupted tracking even in areas with low internet connectivity.
+
+### 📱 Companion App: Travel Saathi SMS Relay
+* **Offline Resilience**: A dedicated Android application that acts as a server-side SMS gateway.
+* **Background Processing**: Runs a foreground service to continuously listen for structured location SMS updates (`TS|<busId>|<lat>|<lng>`).
+* **Automated Data Forwarding**: Parses incoming SMS payloads and securely `POST`s them to the backend API, enabling commuters to track buses even when conductors lose mobile data connectivity.
 
 ### ⚙️ Administrator Portal
 * **Unified Control Center**: A single-page dashboard featuring CRUD management of routes, buses, and staff.
@@ -53,7 +59,7 @@ This project is built using pure **Vanilla JavaScript**, **Leaflet.js**, **Expre
 
 ## 🏗️ Technical Architecture & Security
 
-```
+```text
                                   +-------------------+
                                   | Passenger Browser |
                                   +---------+---------+
@@ -61,12 +67,15 @@ This project is built using pure **Vanilla JavaScript**, **Leaflet.js**, **Expre
                                             v
 +-------------------+ HTTP/WS     +---------+---------+     MongoDB      +------------------+
 | Conductor Browser +-------------> Express Server +------------------> Mongoose database |
-+-------------------+             +---------+---------+                  +------------------+
-                                            ^ (WebSockets / HTTP)
-                                            v
-                                  +---------+---------+
-                                  |  Admin Dashboard  |
-                                  +-------------------+
++-------------------+             +----^----+----^----+                  +------------------+
+                                       |         | (WebSockets / HTTP)
++-------------------+ HTTP POST        |         v
+| Android SMS Relay +------------------+  +---------+---------+
++---------^---------+                     |  Admin Dashboard  |
+          | (SMS)                         +-------------------+
++---------+---------+
+| Offline Conductor |
++-------------------+
 ```
 
 ### 🔒 Security Best Practices
@@ -83,7 +92,7 @@ This project is built using pure **Vanilla JavaScript**, **Leaflet.js**, **Expre
 | **Frontend** | HTML5, CSS3, Vanilla JavaScript, Leaflet.js | Lightweight, framework-less, fast SPA/MPA render |
 | **Backend** | Node.js, Express.js | Modular API routers and secure static page serving |
 | **Database** | MongoDB, Mongoose ODM | Local persistence for routes, buses, users, and staff |
-| **Real-Time** | Socket.IO | Bi-directional WebSocket syncing of live GPS locations |
+| **Real-Time** | Socket.IO, Custom SMS Gateway | Bi-directional WebSocket syncing of live GPS locations and offline fallback pipelines |
 | **Geospatial** | Turf.js, OpenRouteService API | Path calculation, ETA estimation, and automated route drawing |
 
 ---
